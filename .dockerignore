@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!backend/
+!backend/**
+!public/
+!public/**
+**/__pycache__/
+**/*.pyc

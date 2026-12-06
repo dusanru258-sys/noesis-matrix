@@ -1,0 +1,90 @@
+{
+  "description": "Selected original public-message excerpts, not a full chat export. Omitted content is not rewritten as a quotation.",
+  "excerpts": [
+    {
+      "source_chat_id": "01a239bd-3d6f-7fe2-9941-de3271ee22b6",
+      "source_record_line": 319,
+      "timestamp_utc": "2026-12-03T12:07:02.177Z",
+      "role": "user",
+      "phase": null,
+      "text": "游戏制作中开发者模式应该有啥功能\n",
+      "text_sha256": "ad62fa373271bfd178655c8e45d1e8b2db8c0c9f27af4d36a16b2d0576f09c55"
+    },
+    {
+      "source_chat_id": "01a239bd-3d6f-7fe2-9941-de3271ee22b6",
+      "source_record_line": 391,
+      "timestamp_utc": "2026-12-03T12:12:08.496Z",
+      "role": "assistant",
+      "phase": "commentary",
+      "text": "第一版确定为完整调试面板，支持内置课程和已有课程的测试副本，并通过专用本地启动器开启。接下来我会核实新版能修改的状态和战斗结算流程，让“一键胜负”等工具也走真实规则，方便发现实际问题。",
+      "text_sha256": "2526dcbd893d5b95d563ca4e7dfdfa0c9bcaffde61c367eb18442c22310cfa04"
+    },
+    {
+      "source_chat_id": "01a239bd-3d6f-7fe2-9941-de3271ee22b6",
+      "source_record_line": 480,
+      "timestamp_utc": "2026-12-03T12:27:38.522Z",
+      "role": "user",
+      "phase": null,
+      "text": "PLEASE IMPLEMENT THIS PLAN:\n# 新版「智域矩阵」开发者模式\n\n目前已完成代码检查和方案确认，尚未修改代码。按你选定的范围，实现完整调试面板、独立测试存档和专用启动入口。\n\n## 面板功能\n\n采用新版科幻风格，支持中英文。桌面使用可收起的右侧抽屉，手机使用底部面板；输入框操作不触发游戏快捷键。\n\n- **测试存档**：新建内置课程测试、复制已导入课程、恢复最近测试、重置或删除当前测试。\n- **场景跳转**：战略总图、指定章节和节点、智库、学士编队、裂隙、普通战斗、首领战、反扑战。章节和节点选项从当前课程读取。\n- **资源与成长**：修改算力、声望、节点熟练度；解锁全部章节和节点；解锁并装备学士；切换三个阵营。\n- **战斗调试**：修改双方生命、护盾、能量和敌方阶段；答对或答错一次；一键胜利、失败、撤退。\n- **内容检查**：查看当前题目的答案、解析、节点原文溯源，以及完整存档 JSON；支持复制和下载。\n\n攻击力、生命上限继续按阵营、熟练度和学士计算，面板展示计算结果。\n\n## 存档与后端\n\n- 开发模式使用独立数据目录和数据库。普通存档作为只读来源，不运行初始化、迁移或清理。\n- 内置测试默认使用启明阵营和当前界面语言。复制已有课程时保留课程内容、题目、答案及当前进度，不重新调用模型生成。\n- 开发库增加测试存档登记表，保存来源和创建时的完整快照。**重置恢复该快照；删除只删除选中的测试存档。**\n- 启动时校验开发目录与来源目录不同；来源数据库不存在时，仍可使用内置测试。\n- 新增 `/rpg/noesis/dev` 接口组，提供课程来源列表、测试存档创建与管理、状态检查和调试指令。调试写操作只接受已登记的测试存档。\n- 普通游戏接口继续返回隐藏答案的视图；答案和原始状态仅由开发接口提供。\n- 所有修改使用事务。无效章节、节点、数值或不适用的指令返回明确错误，不保存半完成状态。\n\n## 战斗与启动接入\n\n- 将正式战斗的胜败结算提取为共用函数。一键结果执行相同的奖励、章节占领、解锁和反扑处理，并标注“开发调试结算”，不虚构答题次数。\n- 答对／答错指令执行真实回合规则；强制结果返回最终战斗快照和奖励，由前端统一结果处理显示。重复结算返回冲突错误。\n- 跳转战斗前自动撤退当前战斗；按目标准备必要解锁。反扑场景准备章节占领与反扑标记，裂隙场景生成指定题目的裂隙。\n- 前端新增独立面板模块，通过明确的状态同步、导航和结果处理接口接入游戏。使用独立的开发存档恢复键。\n- 增加专用 Windows 启动脚本，通过 `run.py --noesis-dev` 开启后端开发开关，并打开 `/rpg/noesis/?dev=1`。\n- 启动器区分普通和开发服务；自动选择可用端口，确认对应服务就绪后打开浏览器。\n- 普通启动关闭开发接口与面板。仅在网址添加 `?dev=1` 无法开启功能。\n\n## 验收\n\n- 普通启动没有开发按钮，开发接口返回不可用，题目不提前泄露答案。\n- 内置和已导入课程均可测试；调试、重置、删除后，来源课程和正式进度保持一致。\n- 三个阵营、普通战、首领战、反扑、裂隙和学士功能可操作。\n- 胜败结算、奖励、章节解锁和返回地图正确；中英文切换及刷新后状态可恢复。\n- 验证非法输入、重复结算、存档隔离和事务回滚。\n- 运行新版引擎及语言回归测试、启动器测试、前端检查和桌面／手机浏览器验收。\n\n",
+      "text_sha256": "e5f88c76692bc51f2c1cf865029f90d6a9263f8938ce9cc019bb9728e99cdda0"
+    },
+    {
+      "source_chat_id": "01a239bd-3d6f-7fe2-9941-de3271ee22b6",
+      "source_record_line": 1211,
+      "timestamp_utc": "2026-12-06T10:59:38.833Z",
+      "role": "user",
+      "phase": null,
+      "text": "我们来负责处理公开试玩链接和整理真实AI日志和README\n",
+      "text_sha256": "8e39837a6855b37271c3bebc6c71af36ed17d04803aedd6c450b678780fe0929"
+    },
+    {
+      "role": "user",
+      "text": "两位都已同意",
+      "excerpt_only": true,
+      "source_note": "Consent reply in this conversation.",
+      "text_sha256": "03103d9912352c8ee5a1bb377bf4e860b48e084555867dcb224924ad6e4b5bcf"
+    },
+    {
+      "role": "user",
+      "text": "我打算把这部分上传到一个新的仓库，做成一个完全独立的项目",
+      "excerpt_only": true,
+      "source_note": "Exact excerpt of the repository-separation request; surrounding course-identifying wording omitted.",
+      "text_sha256": "30f08c7ed3773e9c6a814b04d368da6b86fa0d6f5939d6950c51a6b035df4bbd"
+    },
+    {
+      "role": "user",
+      "text": "noesis-matrix",
+      "excerpt_only": true,
+      "source_note": "Repository name confirmed in this conversation.",
+      "text_sha256": "ff1c2f3d35df77d01910f037991ef90b505f6e95e96092bc400c29d5dff0c602"
+    },
+    {
+      "role": "user",
+      "text": "我希望保留上传课件的功能",
+      "excerpt_only": true,
+      "source_note": "Original reply in the current conversation, 2026-12-06.",
+      "text_sha256": "67a707aa9877cfdcb6dd1276102493354a44f85a3eea12506e2f85a46a3e9257"
+    },
+    {
+      "role": "user",
+      "text": "沿用之前的模型服务",
+      "excerpt_only": true,
+      "source_note": "Original reply in the current conversation, 2026-12-06.",
+      "text_sha256": "ead865960c2092eaa46b1f5dc76a331f00e5515a38a513a440cad7c6acfaa243"
+    },
+    {
+      "role": "user",
+      "text": "deepseek",
+      "excerpt_only": true,
+      "source_note": "Original reply in the current conversation, 2026-12-06.",
+      "text_sha256": "6f7ac1823da81d2e52d1a1549ee69c85bbf8bb56d06682849e7c09da2785ce3b"
+    },
+    {
+      "role": "user",
+      "text": "已保存配置",
+      "excerpt_only": true,
+      "source_note": "Original reply in the current conversation, 2026-12-06.",
+      "text_sha256": "b4cc36ab4d2fd01a4ba8850825b032ee283bc649cec5e2c286118461015e2702"
+    }
+  ]
+}

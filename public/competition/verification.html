@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noesis Matrix — Competition</title><style>body{margin:0;background:#091322;color:#e4edf7;font:16px/1.8 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 20px 64px}a{color:#7be7ff}h1,h2,h3{line-height:1.3}
+h2{margin-top:36px}nav{display:flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid #37516a;padding-bottom:16px}
+blockquote{margin:16px 0;border-left:3px solid #7be7ff;padding:8px 18px;background:#15253b}
+pre{overflow:auto;background:#15253b;padding:16px;border-radius:8px}code{font-size:.9em}
+table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{border:1px solid #37516a;padding:10px;min-width:100px;vertical-align:top}img{max-width:100%}
+@media(max-width:600px){body{font-size:15px}main{padding:20px 14px}td{min-width:150px}}
+</style><main><nav><a href="/rpg/noesis/">开始试玩 / Play</a><a href="/competition/readme.html">README</a><a href="/competition/ai-log.html">AI 日志 / AI log</a><a href="/competition/feedback.html">反馈 / Feedback</a></nav><h1>独立版验收记录 / Standalone verification</h1>
+<p>日期：2026-12-06。只描述本仓库的检查；没有沿用原项目的测试数量。</p>
+<p>Date: 6 December 2026. This record describes this repository's checks; previous project test counts are not carried over.</p>
+<table>
+<thead>
+<tr>
+<th>检查 / Check</th>
+<th>结果 / Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立 Python 环境按 requirements 安装 / Fresh project Python environment</td>
+<td>成功 / Passed</td>
+</tr>
+<tr>
+<td>新题库、难度、语言、游戏、开发接口与课件上传 / Curriculum, difficulty, language, gameplay, developer API and uploads</td>
+<td>30 passed</td>
+</tr>
+<tr>
+<td>前端语法与元素检查 / Frontend syntax and element IDs</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>浏览器脚本构建 / Browser bundle</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>本地桌面与手机尺寸验收（内置与上传课程） / Local desktop and phone-size browser, starter and uploaded courses</td>
+<td>4 passed</td>
+</tr>
+<tr>
+<td>此前公开链接内置课程验收 / Previous public starter-course checks</td>
+<td>2 passed；恢复上传后的公网检查另记 / Upload recheck recorded separately</td>
+</tr>
+<tr>
+<td>启动器端口占用与身份检查 / Launcher port selection and server identity</td>
+<td>8030 已占用时自动选 8031，正确识别自身服务 / Selected 8031 when 8030 was occupied and verified its own service</td>
+</tr>
+</tbody>
+</table>
+<p>公开验收地址：<a href="https://empty-seahorse-57.loca.lt/rpg/noesis/">Noesis Matrix</a>。使用 Microsoft Edge，桌面 1360×900，手机尺寸 390×844。手机检查是窗口模拟，未在实体手机或 Safari 上验证。</p>
+<p>Public checks used Microsoft Edge at 1360×900 and 390×844. The phone check used a simulated viewport, not a physical phone or Safari.</p>
+<p>实际验证：默认入门设置、首次引导、跳过、再次打开、直达第一条笔记、基础英语战斗真实胜利、答错记录、中英文切换、刷新恢复和公开材料页面。已查看截图。调试结算没有替代正常战斗验收。</p>
+<p>Checked: Beginner defaults, first-run guide, skipping and replay, opening the first note, a real English battle victory, mistake recording, language switching, refresh recovery and public documentation. Screenshots were inspected. Debug settlement was not substituted for normal battle play.</p>
+<p>后端检查还覆盖三学派、普通战/首领/反扑/裂隙、学士、开发存档来源只读、快照重置、只删选中存档、无效指令回滚、重复结算冲突和普通接口隐藏答案。题库检查核对 36 道题的中英文题目 ID、选项与答案位置一致。</p>
+<p>Backend checks also cover all factions, ordinary/boss/invasion battles and rifts, allies, read-only source copying, snapshot resets, targeted deletion, invalid-command rollback, duplicate-settlement conflicts and hidden answers in ordinary views. All 36 question IDs, options and answer positions agree across language editions.</p>
+<p>独立化检查确认：运行依赖中没有原项目模块，源码与公开文件中没有旧课程编号或旧项目标识，数据库路径属于本仓库。材料保留了真实的已有代码基础说明与第三方声明。</p>
+<p>Independence checks found no dependency on the old project modules, no old course identifier or project branding in source/public files, and repository-local data paths. The documents retain the actual prior-code foundation and third-party notices.</p>
+<p>公开线路记录：首次公网验收通过后，旧临时地址在复查中发生断线、502 和 503；已更换为上方新地址。验收通过只代表当次访问成功，不代表长期可用。</p>
+<p>Public connection history: after the initial passing run, the previous temporary URL disconnected and returned 502/503 responses. The address above is the replacement. A passing check establishes access at that time only.</p>
+<p>网页使用 WebP 角色图片，九张图的总传输体积由 11,253,874 字节降至 1,550,362 字节；原始 PNG 仍随源码保留。</p>
+<p>The game uses WebP portraits: the nine images total 1,550,362 bytes, down from 11,253,874 bytes. Source PNG files are retained.</p>
+<h2>上传恢复检查 / Restored upload checks</h2>
+<ul>
+<li>五种格式 PDF、PPTX、DOCX、TXT、MD 均完成解析、保存、读取来源与进入战斗检查；原有内置存档未被修改。</li>
+<li>检查空文件、伪造格式、大小超限、Office 宏、错误难度、生成服务失败、任务隔离、并发限制，以及开发登记失败后的事务回滚。</li>
+<li>自编运动学资料实际调用 DeepSeek，生成 1 章、4 个知识点、8 道题，完成一个答题回合；没有用模拟输出替代该项。摘要见 <a href="/competition/evidence/live-upload.json">live-upload.json</a>。</li>
+<li>本地桌面与手机尺寸检查了上传表单、输入快捷键隔离、生成后刷新恢复、选择课程和真实答题，截图已查看。公开隧道复查中曾因公式样式请求挂起而阻塞启动，已让该可选样式异步加载，并为读取请求增加超时和有限重试；写入请求不会自动重发。</li>
+</ul>
+<p>All five file formats were read, saved with source references and used in a battle without changing existing starter saves. Checks cover empty/corrupt/oversized files, Office macros, invalid difficulty, upstream failures, job isolation, concurrency and rollback. A real DeepSeek call produced the 1-chapter, 4-topic, 8-question course and a real answer turn. Local browser checks cover form input, refresh recovery and gameplay. A stalled optional math stylesheet blocked a public check; it now loads asynchronously, and reads have bounded retry/timeout handling. Writes are never automatically retried.</p>
+<p>补充实测：中文基础化学资料真实调用 DeepSeek，生成 1 章、4 个知识点、8 道题。运行中的普通服务在本机地址完成了桌面、手机尺寸两项 AI 上传后进入战斗的浏览器验收；它们没有替代公网检查。见 <a href="/competition/evidence/live-upload-zh.json">中文调用摘要</a>。</p>
+<p>A live Chinese chemistry import also produced 1 chapter, 4 topics and 8 questions. Two browser checks used the running service on its local address and real AI authoring before entering battle. These local-address checks do not substitute for public connectivity checks.</p>
+<h2>可复现命令 / Reproduce</h2>
+<pre><code class="language-powershell">.venv\Scripts\python.exe -m pytest tests -q
+npm run check
+npm run build
+npm run test:e2e
+$env:TEST_BASE_URL = 'https://empty-seahorse-57.loca.lt'
+npm run test:e2e
+</code></pre>
+<h2>截图 / Screenshots</h2>
+<ul>
+<li><a href="/competition/evidence/desktop-guide.png">桌面新手引导 / Desktop guide</a></li>
+<li><a href="/competition/evidence/mobile-guide.png">手机新手引导 / Phone guide</a></li>
+<li><a href="/competition/evidence/desktop-battle.png">桌面英语战斗 / Desktop English battle</a></li>
+<li><a href="/competition/evidence/mobile-battle.png">手机英语战斗 / Phone English battle</a></li>
+<li><a href="/competition/evidence/desktop-upload.png">桌面课件上传 / Desktop course upload</a></li>
+<li><a href="/competition/evidence/mobile-upload.png">手机课件上传 / Phone course upload</a></li>
+<li><a href="/competition/evidence/desktop-upload-battle.png">上传课程战斗 / Uploaded-course battle</a></li>
+</ul>
+<h2>本轮公网复查 / Public recheck for this update</h2>
+<p>免费隧道在本轮复查中多次返回 502、发生请求超时或更换地址。此前内置版本的公网通过记录保留为历史结果；本轮 AI 上传的本机验收通过，公网端到端验收暂未通过。当前临时地址仅供尝试，提交评审需要再次确认可用性。</p>
+<p>The free tunnel returned 502 responses, timed out or changed its address during this update. Previous public starter-game results remain historical. Real AI upload passed on the local service; the public end-to-end recheck has not yet passed. Treat the temporary URL as provisional and recheck before review submission.</p>
+<h2>尚未验证 / Not verified</h2>
+<p>两位用户修改后的复测、长期学习效果、实体移动设备、大量并发、Docker 构建和长期云托管未验证。Python 检查有上游依赖弃用警告，没有测试失败。免费隧道可能超时或换地址，当前通过不保证截止后持续在线。</p>
+<p>Post-change user retests, long-term learning effects, physical mobile devices, high concurrency, a Docker build and durable hosting are not verified. Python checks emitted upstream deprecation warnings without test failures. A passing run does not guarantee continuing availability of the free tunnel.</p></main></html>

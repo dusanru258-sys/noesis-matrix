@@ -1,0 +1,9 @@
+{
+  "provider": "DeepSeek",
+  "language": "zh",
+  "live_call": true,
+  "status": "passed",
+  "chapters": 1,
+  "topics": 4,
+  "questions": 8
+}

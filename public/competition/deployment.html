@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noesis Matrix — Competition</title><style>body{margin:0;background:#091322;color:#e4edf7;font:16px/1.8 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 20px 64px}a{color:#7be7ff}h1,h2,h3{line-height:1.3}
+h2{margin-top:36px}nav{display:flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid #37516a;padding-bottom:16px}
+blockquote{margin:16px 0;border-left:3px solid #7be7ff;padding:8px 18px;background:#15253b}
+pre{overflow:auto;background:#15253b;padding:16px;border-radius:8px}code{font-size:.9em}
+table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{border:1px solid #37516a;padding:10px;min-width:100px;vertical-align:top}img{max-width:100%}
+@media(max-width:600px){body{font-size:15px}main{padding:20px 14px}td{min-width:150px}}
+</style><main><nav><a href="/rpg/noesis/">开始试玩 / Play</a><a href="/competition/readme.html">README</a><a href="/competition/ai-log.html">AI 日志 / AI log</a><a href="/competition/feedback.html">反馈 / Feedback</a></nav><h1>独立项目运行与公开链接 / Operation and public access</h1>
+<p>项目可只用本仓库安装和运行，不需要原项目目录、数据或配置。内置课程无需模型密钥。AI 上传可用环境变量或本机 <code>.local/model.json</code> 配置，不加载旧项目 <code>.env</code>。</p>
+<p>This repository runs independently of the original source directory, data and configuration. The starter course needs no model key. AI uploads use environment variables or repository-local <code>.local/model.json</code>; old project settings are not loaded.</p>
+<p>当前试玩：<a href="https://empty-seahorse-57.loca.lt/rpg/noesis/">Noesis Matrix</a>。报名表还需要 <a href="https://empty-seahorse-57.loca.lt/competition/readme.html">双语 README 网页</a> 和 <a href="https://empty-seahorse-57.loca.lt/competition/ai-log.html">AI 日志网页</a>。首次若显示确认页，输入页上展示的 IP 后点 Continue。</p>
+<p>The form also needs the public README and AI log links above. If a provider confirmation page appears, enter the IP displayed there and continue.</p>
+<h2>本地与公网 / Local and public service</h2>
+<p>Windows 安装依赖后双击 <code>start.cmd</code>，本地服务会选择可用端口并在确认就绪后打开浏览器。开发模式用 <code>start-dev.cmd</code>，会使用单独数据库。</p>
+<p>After installing dependencies, <code>start.cmd</code> selects an available local port and opens the browser only after readiness. <code>start-dev.cmd</code> uses a separate developer database.</p>
+<p>公开服务（项目根目录）：</p>
+<pre><code class="language-powershell">$env:NOESIS_DEV = '0'
+$env:NOESIS_DATA_DIR = Join-Path (Get-Location) '.local/public'
+.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8030 --workers 1
+</code></pre>
+<p>另开 PowerShell 启动隧道（需要 Node.js）：</p>
+<pre><code class="language-powershell">npx --yes localtunnel --port 8030 --local-host 127.0.0.1 --subdomain noesis-matrix
+</code></pre>
+<p>以输出的实际 HTTPS 地址为准，申请的名称不一定能获得。重新连接后更新三份提交链接；保持本机开机、联网和不休眠。免费隧道在测试中出现过超时或换地址，不能保证长期稳定。</p>
+<p>Use the actual HTTPS URL printed by the tunnel; the requested name may not be available. Update all three submission links after reconnection. Keep the host powered, connected and awake. Timeouts and URL changes have occurred during testing, so long-term stability is not guaranteed.</p>
+<h2>构建与容器 / Build and container</h2>
+<p>修改前端后运行 <code>npm ci</code>、<code>npm run build</code>。修改材料后，先安装 <code>requirements-dev.txt</code>，运行 <code>.venv\Scripts\python.exe scripts/build_docs.py</code>，重新生成公开网页。</p>
+<p>Rebuild frontend edits with <code>npm ci</code> and <code>npm run build</code>. After documentation changes, install development requirements and run <code>scripts/build_docs.py</code> with the project's Python environment to regenerate the public pages.</p>
+<p>Dockerfile 使用单个后端进程；部署平台应挂载持久目录 <code>/data/noesis</code>。目前尚未执行 Docker 构建、购买云服务或完成长期部署，文件存在不代表这些工作已经完成。</p>
+<p>The Dockerfile runs one backend worker. Hosting should persist <code>/data/noesis</code>. A Docker build, cloud purchase and durable deployment have not yet been performed.</p>
+<h2>DeepSeek 课件生成 / DeepSeek course generation</h2>
+<p>当前公开服务已配置 DeepSeek。Windows 在 <code>configure-model.cmd</code> 的本机窗口内输入密钥；无需把密钥写进前端或 README。完整配置仅存储在被 Git 忽略的 <code>.local/model.json</code>，源码 ZIP 不含此配置。部署到新电脑或云端时，需要重新设置 <code>DEEPSEEK_API_KEY</code>，可选 <code>DEEPSEEK_MODEL</code>（默认 <code>deepseek-chat</code>）和 <code>DEEPSEEK_BASE_URL</code>（默认 <code>https://api.deepseek.com</code>）。OpenAI 兼容服务也可使用 <code>NOESIS_LLM_API_KEY</code>、<code>NOESIS_LLM_BASE_URL</code>、<code>NOESIS_LLM_MODEL</code>。</p>
+<p>The current public service is configured for DeepSeek. Enter a key locally with <code>configure-model.cmd</code>. Keep credentials out of frontend code and documentation. The private <code>.local/model.json</code> is excluded from Git and the source ZIP. On another host, configure <code>DEEPSEEK_API_KEY</code>; optional settings are <code>DEEPSEEK_MODEL</code> (default <code>deepseek-chat</code>) and <code>DEEPSEEK_BASE_URL</code> (default <code>https://api.deepseek.com</code>). Other compatible services can use <code>NOESIS_LLM_API_KEY</code>, <code>NOESIS_LLM_BASE_URL</code> and <code>NOESIS_LLM_MODEL</code>.</p>
+<p>上传文件内容会发送至配置的模型提供方。当前 DeepSeek 路径只读取可复制文字；扫描件和图片需预先 OCR。每次最多 3 个文件、10 MB/文件、20 MB 合计、120 页或 12 万字符；同时最多两个生成任务。任务进度暂存在内存中，成功的课程才以事务写入数据库。服务重启后未完成任务需要重新上传，已完成课程可继续使用。</p>
+<p>Uploaded content is sent to the configured model provider. The current DeepSeek path reads selectable text; scans and images require OCR first. Limits are 3 files, 10 MB each, 20 MB total, and 120 pages or 120,000 characters, with at most two concurrent imports. Progress jobs are held in memory; completed campaigns are saved transactionally. A server restart interrupts unfinished imports but preserves completed campaigns.</p></main></html>
